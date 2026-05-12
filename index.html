@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nachhaltigkeits-Check</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+      color: #111827;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #dddddd;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+    }
+
+    p {
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 24px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .large-line-height {
+      line-height: 2;
+    }
+
+    select,
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 22px;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      font-size: 16px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 14px;
+      color: #4b5563;
+      margin-top: 0;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .checkbox-group {
+      margin-bottom: 22px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 10px 0;
+      font-weight: normal;
+      line-height: 1.4;
+    }
+
+    .checkbox-item input {
+      margin-top: 3px;
+    }
+
+    button {
+      padding: 12px 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .primary:hover {
+      background: #1d4ed8;
+    }
+
+    .result {
+      padding: 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      line-height: 1.5;
+    }
+
+    .neutral {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+    }
+
+    .green {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+    }
+
+    .yellow {
+      background: #fef3c7;
+      border: 1px solid #facc15;
+    }
+
+    .red {
+      background: #fee2e2;
+      border: 1px solid #f87171;
+    }
+
+    .missing {
+      outline: 3px solid #f87171;
+      background: #fff7f7;
+    }
+
+    ul {
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+    <h1>Nachhaltigkeits-Check</h1>
+
+    <p>
+      Dieser Check dient als Orientierungshilfe auf dem Weg zu nachhaltigen Entscheidungen.
+      Geprüft werden dürfen nur Maßnahmen, die rechtlich zulässig sind und keinen bekannten
+      rechtlichen Anforderungen widersprechen.
+    </p>
+
+    <p>
+      Grundlage sind insbesondere Werte aus unserem Leitbild:
+      Teilhabe, Barriereabbau, verantwortungsvoller Ressourceneinsatz und gesellschaftlicher Mehrwert.
+    </p>
+
+    <p>
+      Gelbe und rote Bewertungen müssen vor einer Umsetzung vertieft geprüft und dokumentiert werden.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Maßnahme</h2>
+    <label for="titel">Titel der Maßnahme</label>
+    <input type="text" id="titel" placeholder="z. B. KI-Tool einführen">
+  </div>
+
+  <div class="card">
+    <h2>Check</h2>
+
+    <label for="q1">1. Löst die Maßnahme ein konkretes Problem?</label>
+    <p class="hint">
+      Leitbild-Bezug: bedarfsorientiertes Arbeiten, gesellschaftlicher Mehrwert, Hilfe zur Selbsthilfe.
+    </p>
+    <select id="q1" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Unklar / teilweise</option>
+      <option value="0">Nein</option>
+    </select>
+
+    <label for="q2">
+      2. Spart sie insgesamt Ressourcen
+      (Zeit, Material, Energie oder Geld)?
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: verantwortungsvoller Umgang mit sozialen, wirtschaftlichen und ökologischen Ressourcen.
+    </p>
+    <select id="q2" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Unklar / teilweise</option>
+      <option value="0">Nein / verlagert nur</option>
+    </select>
+
+    <label>2a. In welchem Zeitraum werden Ressourcen eingespart?</label>
+    <p class="hint">
+      Mehrfachauswahl möglich. Diese Zusatzfrage beeinflusst die Ampelbewertung nicht direkt, hilft aber bei der Dokumentation.
+    </p>
+
+    <div class="checkbox-group">
+      <label class="checkbox-item">
+        <input type="checkbox" name="resource_time" value="Kurzfristig">
+        <span>Kurzfristig (sofort oder innerhalb weniger Monate)</span>
+      </label>
+
+      <label class="checkbox-item">
+        <input type="checkbox" name="resource_time" value="Mittelfristig">
+        <span>Mittelfristig (innerhalb von etwa 1–3 Jahren)</span>
+      </label>
+
+      <label class="checkbox-item">
+        <input type="checkbox" name="resource_time" value="Langfristig">
+        <span>Langfristig (über mehrere Jahre hinweg / dauerhaft)</span>
+      </label>
+    </div>
+
+    <label for="q3" class="large-line-height">
+      3. Ist die gewählte Lösung wirklich zweckangemessen – ohne unnötige Doppelsysteme?
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: Qualität, Effizienz, nachvollziehbarer Einsatz öffentlicher Mittel.
+    </p>
+    <select id="q3" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Unklar</option>
+      <option value="0">Nein</option>
+    </select>
+
+    <label for="q4">
+      4. Wurde bei Anschaffungen die nachhaltigere und verantwortbare Option gewählt?
+    </label>
+    <p class="hint">
+      Beispiele: Fairtrade-Produkte, langlebige Materialien, reparierbare Geräte, zertifizierte Produkte.
+      Beispiel: Bei Geschenken kann Fairtrade-Schokolade besser zum Leitbild passen als ein nicht fair zertifiziertes Produkt.
+    </p>
+    <select id="q4" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Teilweise</option>
+      <option value="0">Nein / nicht geprüft</option>
+    </select>
+
+    <label for="q5">
+      5. Verbessert die Maßnahme Teilhabe, Zugang oder Selbstbestimmung der Zielgruppe?
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: Inklusion, Abbau von Teilhabebarrieren, gleichberechtigter Zugang zu Ressourcen.
+    </p>
+    <select id="q5" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Unklar / teilweise</option>
+      <option value="0">Nein / schafft evtl. auch Hürden</option>
+    </select>
+
+    <label for="q6">
+      6. Gab oder wird es zu dieser Maßnahme einen Beteiligungsprozess geben?
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: Teilhabe, Mitgestaltung, Transparenz und Einbeziehung relevanter Zielgruppen.
+      Falls nein: bitte kurz reflektieren und begründen.
+    </p>
+    <select id="q6" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Teilweise / noch geplant</option>
+      <option value="0">Nein</option>
+    </select>
+
+    <label for="beteiligung_text">Begründung / Reflexion zur Beteiligung</label>
+    <textarea id="beteiligung_text" placeholder="Falls nein oder unklar: kurze Begründung / Reflexion"></textarea>
+
+    <label for="q7">
+      7. Ist Datenschutz geklärt? (K.O.-Kriterium)
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: Selbstbestimmung, Schutz der Adressat:innen, verantwortungsvoller Umgang mit digitalen Risiken.
+    </p>
+    <select id="q7" class="q critical">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Unklar</option>
+      <option value="0">Nein</option>
+    </select>
+
+    <button type="button" class="primary" onclick="check()">Auswerten</button>
+  </div>
+
+  <div class="card">
+    <h2>Ergebnis</h2>
+    <div id="result" class="result neutral">Noch keine Bewertung</div>
+  </div>
+
+</div>
+
+<script>
+  function check() {
+    var redFlag = false;
+    var problems = [];
+    var warnings = [];
+    var missing = [];
+
+    var questions = [
+      "Bedarf / Problem nicht klar",
+      "Ressourceneinsparung nicht überzeugend",
+      "Lösung nicht zweckangemessen oder Doppelsystem möglich",
+      "Beschaffung nicht ausreichend nachhaltig geprüft",
+      "Teilhabe / Zugang / Selbstbestimmung nicht ausreichend gesichert",
+      "Beteiligungsprozess fehlt oder ist unklar",
+      "Datenschutz ungeklärt"
+    ];
+
+    var questionElements = document.querySelectorAll(".q");
+
+    for (var i = 0; i < questionElements.length; i++) {
+      questionElements[i].classList.remove("missing");
+
+      var value = questionElements[i].value;
+
+      if (value === "") {
+        missing.push("Frage " + (i + 1));
+        questionElements[i].classList.add("missing");
+        continue;
+      }
+
+      var numericValue = parseInt(value, 10);
+
+      if (numericValue === 0) {
+        problems.push(questions[i]);
+      }
+
+      if (numericValue === 1) {
+        warnings.push(questions[i]);
+      }
+
+      if (questionElements[i].classList.contains("critical") && numericValue < 2) {
+        redFlag = true;
+      }
+    }
+
+    var resultBox = document.getElementById("result");
+
+    if (missing.length > 0) {
+      resultBox.className = "result red";
+      resultBox.innerHTML =
+        "<strong>Bitte alle Pflichtfragen beantworten.</strong><br><br>" +
+        "Es fehlen noch: " + missing.join(", ") + ".<br><br>" +
+        "Die rot markierten Felder müssen ausgefüllt werden, bevor eine Bewertung möglich ist.";
+      return;
+    }
+
+    if (redFlag) {
+      resultBox.className = "result red";
+      resultBox.innerHTML =
+        "<strong>ROT – Maßnahme stoppen</strong><br><br>" +
+        "Datenschutz ist nicht geklärt. Das widerspricht dem Anspruch auf Selbstbestimmung " +
+        "und verantwortungsvollen Umgang mit digitalen Risiken.<br><br>" +
+        "→ Umsetzung aktuell nicht vertretbar.";
+      return;
+    }
+
+    if (problems.length >= 2) {
+      resultBox.className = "result red";
+      resultBox.innerHTML =
+        "<strong>ROT – aktuell nicht tragfähig</strong><br><br>" +
+        "Es wurden mehrere zentrale Prüfkriterien mit „Nein" bewertet. " +
+        "Damit ist die Maßnahme aktuell nicht ausreichend begründet.<br><br>" +
+        "<strong>Grundprobleme:</strong><ul><li>" +
+        problems.join("</li><li>") +
+        "</li></ul>" +
+        "→ Maßnahme überarbeiten, reduzieren oder verwerfen.";
+      return;
+    }
+
+    if (problems.length === 1 || warnings.length > 0) {
+      var output =
+        "<strong>GELB – vor Umsetzung nachschärfen</strong><br><br>" +
+        "Die Maßnahme ist noch nicht belastbar genug begründet. " +
+        "Mindestens ein Punkt ist unklar, teilweise erfüllt oder nicht geprüft.<br><br>";
+
+      if (problems.length > 0) {
+        output +=
+          "<strong>Kritisch:</strong><ul><li>" +
+          problems.join("</li><li>") +
+          "</li></ul>";
+      }
+
+      if (warnings.length > 0) {
+        output +=
+          "<strong>Unklar / teilweise:</strong><ul><li>" +
+          warnings.join("</li><li>") +
+          "</li></ul>";
+      }
+
+      output += "→ Vor Umsetzung klären und kurz dokumentieren.";
+
+      resultBox.className = "result yellow";
+      resultBox.innerHTML = output;
+      return;
+    }
+
+    resultBox.className = "result green";
+    resultBox.innerHTML =
+      "<strong>GRÜN – umsetzbar</strong><br><br>" +
+      "Alle zentralen Prüfkriterien wurden mit „Ja" beantwortet. " +
+      "Die Maßnahme ist nach diesem Schnellcheck mit den Leitbildkriterien grundsätzlich vereinbar.<br><br>" +
+      "→ Umsetzung möglich.";
+  }
+</script>
+
+</body>
+</html>
