@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nachhaltigkeits-Check</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+      color: #111827;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #dddddd;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+    }
+
+    p {
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 24px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .large-line-height {
+      line-height: 2;
+    }
+
+    select,
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 22px;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      font-size: 16px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 14px;
+      color: #4b5563;
+      margin-top: 0;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .checkbox-group {
+      margin-bottom: 22px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 10px 0;
+      font-weight: normal;
+      line-height: 1.4;
+    }
+
+    .checkbox-item input {
+      margin-top: 3px;
+    }
+
+    button {
+      padding: 12px 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .primary {
+      background: #2563eb;
+      color: white;
+    }
+
+    .primary:hover {
+      background: #1d4ed8;
+    }
+
+    .secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .secondary:hover {
+      background: #d1d5db;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+      align-items: center;
+    }
+
+    .copy-feedback {
+      font-size: 14px;
+      color: #15803d;
+      font-weight: bold;
+    }
+
+    .draft-hint {
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 10px;
+      margin-bottom: 0;
+      line-height: 1.4;
+    }
+
+    .score-line {
+      display: block;
+      font-weight: normal;
+      font-size: 14px;
+      margin-top: 12px;
+      color: #374151;
+    }
+
+    .leitbild-hinweis {
+      font-size: 14px;
+      font-weight: normal;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-top: -14px;
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+    .zielkonflikt-block {
+      display: block;
+      font-weight: normal;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px dashed #b45309;
+      color: #78350f;
+    }
+
+    .zielkonflikt-block ul {
+      margin-bottom: 0;
+    }
+
+    #protokoll {
+      display: none;
+    }
+
+    .result {
+      padding: 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      line-height: 1.5;
+    }
+
+    .neutral {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+    }
+
+    .green {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+    }
+
+    .yellow {
+      background: #fef3c7;
+      border: 1px solid #facc15;
+    }
+
+    .red {
+      background: #fee2e2;
+      border: 1px solid #f87171;
+    }
+
+    .missing {
+      outline: 3px solid #f87171;
+      background: #fff7f7;
+    }
+
+    ul {
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+
+      #protokoll,
+      #protokoll * {
+        visibility: visible;
+      }
+
+      #protokoll {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+    <h1>Nachhaltigkeits-Check</h1>
+
+    <p>
+      Dieser Check dient als Orientierungshilfe auf dem Weg zu nachhaltigen Entscheidungen.
+      Geprüft werden dürfen nur Maßnahmen, die rechtlich zulässig sind und keinen bekannten
+      rechtlichen Anforderungen widersprechen.
+    </p>
+
+    <p>
+      Grundlage sind insbesondere Werte aus unserem Leitbild:
+      Teilhabe, Barriereabbau, verantwortungsvoller Ressourceneinsatz und gesellschaftlicher Mehrwert.
+    </p>
+
+    <p>
+      Gelbe und rote Bewertungen müssen vor einer Umsetzung vertieft geprüft und dokumentiert werden.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Maßnahme</h2>
+    <label for="titel">Titel der Maßnahme</label>
+    <input type="text" id="titel" placeholder="z. B. KI-Tool einführen">
+    <p class="draft-hint">
+      Ihre Eingaben werden nur lokal in diesem Browser zwischengespeichert (kein Server, keine Übertragung)
+      und bleiben so beim Neuladen der Seite erhalten. Über „Neue Maßnahme prüfen“ werden sie gelöscht.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Check</h2>
+
+    <label for="q1">1. Löst die Maßnahme ein konkretes Problem?</label>
+    <p class="hint">
+      Leitbild-Bezug: bedarfsorientiertes Arbeiten, gesellschaftlicher Mehrwert, Hilfe zur Selbsthilfe.
+    </p>
+    <select id="q1" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Unklar / teilweise</option>
+      <option value="0">Nein</option>
+    </select>
+    <div id="q1-hinweis" class="leitbild-hinweis neutral" aria-live="polite">
+      Bitte auswählen, um den Leitbild-Bezug zu sehen.
+    </div>
+
+    <label for="q2">
+      2. Spart sie insgesamt Ressourcen
+      (Zeit, Material, Energie oder Geld)?
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: verantwortungsvoller Umgang mit sozialen, wirtschaftlichen und ökologischen Ressourcen.
+    </p>
+    <select id="q2" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Unklar / teilweise</option>
+      <option value="0">Nein / verlagert nur</option>
+    </select>
+    <div id="q2-hinweis" class="leitbild-hinweis neutral" aria-live="polite">
+      Bitte auswählen, um den Leitbild-Bezug zu sehen.
+    </div>
+
+    <label>2a. In welchem Zeitraum werden Ressourcen eingespart?</label>
+    <p class="hint">
+      Mehrfachauswahl möglich. Diese Zusatzfrage beeinflusst die Ampelbewertung nicht direkt, hilft aber bei der Dokumentation.
+    </p>
+
+    <div class="checkbox-group">
+      <label class="checkbox-item">
+        <input type="checkbox" name="resource_time" value="Kurzfristig">
+        <span>Kurzfristig (sofort oder innerhalb weniger Monate)</span>
+      </label>
+
+      <label class="checkbox-item">
+        <input type="checkbox" name="resource_time" value="Mittelfristig">
+        <span>Mittelfristig (innerhalb von etwa 1–3 Jahren)</span>
+      </label>
+
+      <label class="checkbox-item">
+        <input type="checkbox" name="resource_time" value="Langfristig">
+        <span>Langfristig (über mehrere Jahre hinweg / dauerhaft)</span>
+      </label>
+    </div>
+
+    <label for="q3" class="large-line-height">
+      3. Ist die gewählte Lösung wirklich zweckangemessen – ohne unnötige Doppelsysteme?
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: Qualität, Effizienz, nachvollziehbarer Einsatz öffentlicher Mittel.
+    </p>
+    <select id="q3" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Unklar</option>
+      <option value="0">Nein</option>
+    </select>
+    <div id="q3-hinweis" class="leitbild-hinweis neutral" aria-live="polite">
+      Bitte auswählen, um den Leitbild-Bezug zu sehen.
+    </div>
+
+    <label for="q4">
+      4. Wurde bei Anschaffungen die nachhaltigere und verantwortbare Option gewählt?
+    </label>
+    <p class="hint">
+      Beispiele: Fairtrade-Produkte, langlebige Materialien, reparierbare Geräte, zertifizierte Produkte.
+      Beispiel: Bei Geschenken kann Fairtrade-Schokolade besser zum Leitbild passen als ein nicht fair zertifiziertes Produkt.
+    </p>
+    <select id="q4" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Teilweise</option>
+      <option value="0">Nein / nicht geprüft</option>
+    </select>
+    <div id="q4-hinweis" class="leitbild-hinweis neutral" aria-live="polite">
+      Bitte auswählen, um den Leitbild-Bezug zu sehen.
+    </div>
+
+    <label for="q5">
+      5. Verbessert die Maßnahme Teilhabe, Zugang oder Selbstbestimmung der Zielgruppe?
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: Inklusion, Abbau von Teilhabebarrieren, gleichberechtigter Zugang zu Ressourcen.
+    </p>
+    <select id="q5" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="2">Ja, indirekte Wirkung über die Optimierung interner Prozesse</option>
+      <option value="1">Unklar / teilweise</option>
+      <option value="0">Nein / schafft evtl. auch Hürden</option>
+    </select>
+    <div id="q5-hinweis" class="leitbild-hinweis neutral" aria-live="polite">
+      Bitte auswählen, um den Leitbild-Bezug zu sehen.
+    </div>
+
+    <label for="q6">
+      6. Berücksichtigt die Maßnahme Vielfalt und wirkt Diskriminierung entgegen?
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: gesellschaftliche Vielfalt als Stärke, Transkulturalität, entschiedenes Entgegenwirken
+      gegen Diskriminierung in jeglicher Form.
+    </p>
+    <select id="q6" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Unklar / teilweise</option>
+      <option value="0">Nein / nicht geprüft</option>
+    </select>
+    <div id="q6-hinweis" class="leitbild-hinweis neutral" aria-live="polite">
+      Bitte auswählen, um den Leitbild-Bezug zu sehen.
+    </div>
+
+    <label for="q7">
+      7. Gab oder wird es zu dieser Maßnahme einen Beteiligungsprozess der Zielgruppe geben?
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: Teilhabe, Mitgestaltung, Transparenz und Einbeziehung relevanter Zielgruppen.
+      Falls nein: bitte kurz reflektieren und begründen.
+    </p>
+    <select id="q7" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Teilweise / noch geplant</option>
+      <option value="0">Nein</option>
+    </select>
+    <div id="q7-hinweis" class="leitbild-hinweis neutral" aria-live="polite">
+      Bitte auswählen, um den Leitbild-Bezug zu sehen.
+    </div>
+
+    <label for="beteiligung_text">Begründung / Reflexion zur Beteiligung</label>
+    <textarea id="beteiligung_text" placeholder="Falls nein oder unklar: kurze Begründung / Reflexion"></textarea>
+
+    <label for="q8">
+      8. Wurden die Mitarbeitenden einbezogen bzw. die Auswirkung auf ihre Arbeitsbelastung bedacht?
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: flache Hierarchien, Beteiligung und Eigenverantwortlichkeit der Mitarbeitenden,
+      faire Arbeitsbedingungen im Team.
+    </p>
+    <select id="q8" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Teilweise / noch geplant</option>
+      <option value="0">Nein / nicht bedacht</option>
+    </select>
+    <div id="q8-hinweis" class="leitbild-hinweis neutral" aria-live="polite">
+      Bitte auswählen, um den Leitbild-Bezug zu sehen.
+    </div>
+
+    <label for="q9">
+      9. Ist die (digitale) Lösung für alle Zielgruppen nutzbar – unabhängig von Sprache, Alter oder Beeinträchtigung?
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: digitale Teilhabe als Teil unseres Auftrags; Digitalisierung darf keine neuen Formen
+      der Benachteiligung schaffen.
+    </p>
+    <select id="q9" class="q">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Teilweise / nicht vollständig geprüft</option>
+      <option value="0">Nein / schließt Zielgruppen aus</option>
+    </select>
+    <div id="q9-hinweis" class="leitbild-hinweis neutral" aria-live="polite">
+      Bitte auswählen, um den Leitbild-Bezug zu sehen.
+    </div>
+
+    <label for="q10">
+      10. Ist Datenschutz geklärt? (K.O.-Kriterium)
+    </label>
+    <p class="hint">
+      Leitbild-Bezug: Selbstbestimmung, Schutz der Adressat:innen, verantwortungsvoller Umgang mit digitalen Risiken.
+    </p>
+    <select id="q10" class="q critical">
+      <option value="">Bitte auswählen</option>
+      <option value="2">Ja</option>
+      <option value="1">Unklar</option>
+      <option value="0">Nein</option>
+    </select>
+    <div id="q10-hinweis" class="leitbild-hinweis neutral" aria-live="polite">
+      Bitte auswählen, um den Leitbild-Bezug zu sehen.
+    </div>
+
+    <button type="button" class="primary" onclick="check()">Auswerten</button>
+  </div>
+
+  <div class="card">
+    <h2>Ergebnis</h2>
+    <div id="result" class="result neutral" aria-live="polite">Noch keine Bewertung</div>
+
+    <div class="actions">
+      <button type="button" class="secondary" id="btnDruck" onclick="druckenProtokoll()" disabled>
+        🖨️ Protokoll drucken / als PDF speichern
+      </button>
+      <button type="button" class="secondary" id="btnKopie" onclick="kopiereErgebnis()" disabled>
+        📋 Ergebnis kopieren
+      </button>
+      <button type="button" class="secondary" onclick="neueMassnahme()">
+        🔄 Neue Maßnahme prüfen
+      </button>
+      <span id="copyFeedback" class="copy-feedback" aria-live="polite"></span>
+    </div>
+  </div>
+
+</div>
+
+<div id="protokoll"></div>
+
+<script>
+  var DRAFT_KEY = "nachhaltigkeits-check-draft";
+
+  var CLUSTERS = [
+    { name: "Wirkung &amp; Ressourcen", ids: ["q1", "q2", "q3", "q4"] },
+    { name: "Teilhabe &amp; Vielfalt", ids: ["q5", "q6"] },
+    { name: "Beteiligung", ids: ["q7", "q8"] },
+    { name: "Digitales &amp; Datenschutz", ids: ["q9", "q10"] }
+  ];
+
+  var HINWEISE = {
+    q1: [
+      "Bitte auswählen, um den Leitbild-Bezug zu sehen.",
+      { klass: "green", text: "✓ Passt zum Leitbild: „Hilfe zur Selbsthilfe, die sich an den Bedarfen … orientiert.“" },
+      { klass: "yellow", text: "⚠ Klären: Nachhaltig ist unsere Arbeit laut Leitbild nur, „wenn wir … zu einem gesellschaftlichen Mehrwert beitragen“ – ohne klaren Bedarf ist das offen." },
+      { klass: "red", text: "✗ Spannung zum Leitbild: Ohne konkretes Problem fehlt die Grundlage für bedarfsorientierte „Hilfe zur Selbsthilfe“." }
+    ],
+    q2: [
+      "Bitte auswählen, um den Leitbild-Bezug zu sehen.",
+      { klass: "green", text: "✓ Passt zum Leitbild: „achtsam und verantwortungsbewusst mit … Ressourcen umzugehen“." },
+      { klass: "yellow", text: "⚠ Klären: Das Leitbild verlangt einen „verantwortungsbewussten Umgang“ mit Ressourcen – aktuell nicht eindeutig." },
+      { klass: "red", text: "✗ Spannung zum Leitbild: Reine Verlagerung statt Einsparung widerspricht dem „verantwortungsbewussten Umgang mit … Ressourcen“." }
+    ],
+    q3: [
+      "Bitte auswählen, um den Leitbild-Bezug zu sehen.",
+      { klass: "green", text: "✓ Passt zum Leitbild: Mitteleinsatz ist „nachvollziehbar, zweckangemessen und auskömmlich“." },
+      { klass: "yellow", text: "⚠ Klären: Das Leitbild verlangt einen „nachvollziehbar[en], zweckangemessen[en]“ Mitteleinsatz." },
+      { klass: "red", text: "✗ Spannung zum Leitbild: Unnötige Doppelsysteme widersprechen einem „zweckangemessenen“ Ressourceneinsatz." }
+    ],
+    q4: [
+      "Bitte auswählen, um den Leitbild-Bezug zu sehen.",
+      { klass: "green", text: "✓ Passt zum Leitbild: „achtsam[er] und verantwortungsbewusst[er]“ Umgang mit Ressourcen auch bei Anschaffungen." },
+      { klass: "yellow", text: "⚠ Klären: Nachhaltigkeit betrifft laut Leitbild „alle Bereiche … und jeden einzelnen Mitarbeitenden“ – auch Beschaffung." },
+      { klass: "red", text: "✗ Spannung zum Leitbild: Ungeprüfte Beschaffung widerspricht dem Anspruch auf verantwortungsbewussten Ressourceneinsatz." }
+    ],
+    q5: [
+      "Bitte auswählen, um den Leitbild-Bezug zu sehen.",
+      { klass: "green", text: "✓ Passt zum Leitbild: „Abbau von Teilhabebarrieren, … gleichberechtigte[r] Zugang zu Ressourcen“." },
+      { klass: "green", text: "✓ Passt zum Leitbild, auch bei indirekter Wirkung: interne Prozessverbesserung kann Teilhabe mittelbar stärken." },
+      { klass: "yellow", text: "⚠ Klären: Das Leitbild fordert „gleichberechtigte Teilhabe aller Menschen“ – aktuell nicht eindeutig erfüllt." },
+      { klass: "red", text: "✗ Spannung zum Leitbild: Neue Hürden widersprechen dem „Abbau von Teilhabebarrieren“ – einem zentralen Leitbild-Wert." }
+    ],
+    q6: [
+      "Bitte auswählen, um den Leitbild-Bezug zu sehen.",
+      { klass: "green", text: "✓ Passt zum Leitbild: „Sprungtuch e.V. sieht gesellschaftliche Vielfalt als große Stärke“ – Diskriminierung wird aktiv entgegengetreten." },
+      { klass: "yellow", text: "⚠ Klären: Das Leitbild verlangt, Diskriminierung „im Kleinen wie im Großen in jeglichen Formen entschieden“ entgegenzutreten." },
+      { klass: "red", text: "✗ Spannung zum Leitbild: Ein ungeprüftes Diskriminierungsrisiko widerspricht dem Bekenntnis zu Vielfalt und Transkulturalität." }
+    ],
+    q7: [
+      "Bitte auswählen, um den Leitbild-Bezug zu sehen.",
+      { klass: "green", text: "✓ Passt zum Leitbild: Partizipation ist „eine Notwendigkeit demokratischer Sozialarbeit“ und „zentrale Grundorientierung“." },
+      { klass: "yellow", text: "⚠ Klären: Beteiligung soll laut Leitbild „zentrale Grundorientierung“ sein – noch nicht vollständig umgesetzt." },
+      { klass: "red", text: "✗ Spannung zum Leitbild: Ganz ohne Beteiligungsprozess fehlt die geforderte Partizipation – bitte unten begründen." }
+    ],
+    q8: [
+      "Bitte auswählen, um den Leitbild-Bezug zu sehen.",
+      { klass: "green", text: "✓ Passt zum Leitbild: Vertrauen „in das Engagement, die Kompetenzen und die Eigenverantwortlichkeit der Mitarbeiter:innen“." },
+      { klass: "yellow", text: "⚠ Klären: Mitarbeitende sollen laut Leitbild „das Profil und die Entwicklung … durch ihre Ideen … mitgestalten“ können." },
+      { klass: "red", text: "✗ Spannung zum Leitbild: Ohne Einbeziehung der Mitarbeitenden fehlt die vom Leitbild geforderte interne Partizipation und der faire Umgang miteinander." }
+    ],
+    q9: [
+      "Bitte auswählen, um den Leitbild-Bezug zu sehen.",
+      { klass: "green", text: "✓ Passt zum Leitbild: „digitale Teilhabe“ ermöglicht allen, „die vielfältigen Chancen der Digitalisierung zu nutzen“." },
+      { klass: "yellow", text: "⚠ Klären: Das Leitbild warnt, dass Digitalisierung „auch neue Formen der Benachteiligung“ schaffen kann – bitte genauer prüfen." },
+      { klass: "red", text: "✗ Spannung zum Leitbild: Der Ausschluss von Zielgruppen widerspricht dem Anspruch auf digitale Teilhabe für alle." }
+    ],
+    q10: [
+      "Bitte auswählen, um den Leitbild-Bezug zu sehen.",
+      { klass: "green", text: "✓ Passt zum Leitbild: „digitale Teilhabe“, bei der Risiken „selbstbestimmt“ gehandhabt werden." },
+      { klass: "red", text: "✗ K.O.-Kriterium: Ungeklärter Datenschutz widerspricht Selbstbestimmung und dem verantwortungsbewussten Umgang mit digitalen Risiken." },
+      { klass: "red", text: "✗ K.O.-Kriterium: Datenschutz ungeklärt widerspricht dem Leitbild-Anspruch auf Selbstbestimmung." }
+    ]
+  };
+
+  function zeigeLeitbildHinweis(select) {
+    var box = document.getElementById(select.id + "-hinweis");
+    if (!box) {
+      return;
+    }
+
+    var eintrag = (HINWEISE[select.id] || [])[select.selectedIndex];
+
+    if (!eintrag) {
+      box.className = "leitbild-hinweis neutral";
+      box.textContent = "Bitte auswählen, um den Leitbild-Bezug zu sehen.";
+      return;
+    }
+
+    if (typeof eintrag === "string") {
+      box.className = "leitbild-hinweis neutral";
+      box.textContent = eintrag;
+      return;
+    }
+
+    box.className = "leitbild-hinweis " + eintrag.klass;
+    box.textContent = eintrag.text;
+  }
+
+  function initLeitbildHinweise() {
+    var selects = document.querySelectorAll(".q");
+    for (var i = 0; i < selects.length; i++) {
+      zeigeLeitbildHinweis(selects[i]);
+      selects[i].addEventListener("change", function () { zeigeLeitbildHinweis(this); });
+    }
+  }
+
+  function pruefeZielkonflikte(werte) {
+    var konflikte = [];
+
+    if (werte.q2 === 2 && werte.q5 <= 1) {
+      konflikte.push({
+        titel: "Ressourcenersparnis vs. Teilhabe",
+        text: "Ressourcen werden gespart, aber die Wirkung auf Teilhabe/Zugang ist nicht eindeutig positiv. Genau davor warnt das Leitbild: „Digitalisierung … erzeugt zahlreiche Mehrwerte … schafft aber auch neue Formen der Benachteiligung.“ Bitte bewusst abwägen und die Entscheidung begründen."
+      });
+    }
+
+    if ((werte.q1 === 2 || werte.q3 === 2) && werte.q7 <= 1) {
+      konflikte.push({
+        titel: "Effizienz/Tempo vs. Beteiligungsprozess (Zielgruppe)",
+        text: "Die Maßnahme gilt als zweckmäßig bzw. bedarfsgerecht, ein Beteiligungsprozess der Zielgruppe fehlt oder ist unklar. Laut Leitbild ist Partizipation „eine Notwendigkeit demokratischer Sozialarbeit“ und „zentrale Grundorientierung“ – auch wenn sie Zeit kostet."
+      });
+    }
+
+    if (werte.q2 === 2 && werte.q4 <= 1) {
+      konflikte.push({
+        titel: "Kostenersparnis vs. nachhaltige Beschaffung",
+        text: "Ressourcen werden gespart, die nachhaltigere Beschaffungsoption wurde aber nicht klar gewählt. Kurzfristige Einsparung und der Leitbild-Anspruch auf „verantwortungsbewusste[n] Umgang mit … Ressourcen“ stehen hier in Spannung."
+      });
+    }
+
+    if (werte.q2 === 2 && werte.q9 <= 1) {
+      konflikte.push({
+        titel: "Ressourcenersparnis vs. digitale Teilhabe",
+        text: "Ressourcen werden gespart, aber die digitale Nutzbarkeit für alle Zielgruppen ist nicht gesichert. Das Leitbild sieht „digitale Teilhabe“ ausdrücklich als eigenen Auftrag, unabhängig von Effizienzgewinnen."
+      });
+    }
+
+    if ((werte.q1 === 2 || werte.q3 === 2) && werte.q8 <= 1) {
+      konflikte.push({
+        titel: "Effizienz/Tempo vs. Mitarbeitenden-Beteiligung",
+        text: "Die Maßnahme gilt als zweckmäßig bzw. bedarfsgerecht, die Mitarbeitenden wurden aber nicht einbezogen. Das Leitbild setzt auf „flache Hierarchien“ und Vertrauen „in das Engagement … und die Eigenverantwortlichkeit der Mitarbeiter:innen“ – auch das kostet Zeit."
+      });
+    }
+
+    return konflikte;
+  }
+
+  function zielkonfliktHTML(werte) {
+    var konflikte = pruefeZielkonflikte(werte);
+
+    if (konflikte.length === 0) {
+      return "";
+    }
+
+    var html = '<div class="zielkonflikt-block">⚖️ <strong>Mögliche Zielkonflikte erkannt:</strong><ul>';
+    for (var i = 0; i < konflikte.length; i++) {
+      html += "<li><strong>" + konflikte[i].titel + ":</strong> " + konflikte[i].text + "</li>";
+    }
+    html += "</ul></div>";
+
+    return html;
+  }
+
+  function scoreBreakdown(werte, score, maxScore) {
+    var teile = [];
+
+    for (var i = 0; i < CLUSTERS.length; i++) {
+      var cluster = CLUSTERS[i];
+      var summe = 0;
+
+      for (var j = 0; j < cluster.ids.length; j++) {
+        summe += werte[cluster.ids[j]] || 0;
+      }
+
+      teile.push(cluster.name + ": " + summe + "/" + (cluster.ids.length * 2));
+    }
+
+    return (
+      '<span class="score-line">Punktzahl gesamt: ' + score + " von " + maxScore + "<br>" +
+      "Verteilung – " + teile.join(" · ") + "<br>" +
+      "(nur zur Orientierung, ersetzt nicht die inhaltliche Prüfung.)</span>"
+    );
+  }
+
+  function check() {
+    var redFlag = false;
+    var problems = [];
+    var warnings = [];
+    var missing = [];
+    var score = 0;
+    var werte = {};
+
+    var questions = [
+      "Bedarf / Problem nicht klar",
+      "Ressourceneinsparung nicht überzeugend",
+      "Lösung nicht zweckangemessen oder Doppelsystem möglich",
+      "Beschaffung nicht ausreichend nachhaltig geprüft",
+      "Teilhabe / Zugang / Selbstbestimmung nicht ausreichend gesichert",
+      "Vielfalt / Diskriminierungsrisiko nicht ausreichend geprüft",
+      "Beteiligungsprozess (Zielgruppe) fehlt oder ist unklar",
+      "Mitarbeitenden-Beteiligung / Belastung nicht bedacht",
+      "Digitale Barrierefreiheit nicht ausreichend geprüft",
+      "Datenschutz ungeklärt"
+    ];
+
+    var questionElements = document.querySelectorAll(".q");
+    var maxScore = questionElements.length * 2;
+
+    for (var i = 0; i < questionElements.length; i++) {
+      questionElements[i].classList.remove("missing");
+
+      var value = questionElements[i].value;
+
+      if (value === "") {
+        missing.push("Frage " + (i + 1));
+        questionElements[i].classList.add("missing");
+        continue;
+      }
+
+      var numericValue = parseInt(value, 10);
+      score += numericValue;
+      werte[questionElements[i].id] = numericValue;
+
+      if (numericValue === 0) {
+        problems.push(questions[i]);
+      }
+
+      if (numericValue === 1) {
+        warnings.push(questions[i]);
+      }
+
+      if (questionElements[i].classList.contains("critical") && numericValue < 2) {
+        redFlag = true;
+      }
+    }
+
+    var resultBox = document.getElementById("result");
+    var zkHTML = missing.length === 0 ? zielkonfliktHTML(werte) : "";
+
+    if (missing.length > 0) {
+      resultBox.className = "result red";
+      resultBox.innerHTML =
+        "<strong>Bitte alle Pflichtfragen beantworten.</strong><br><br>" +
+        "Es fehlen noch: " + missing.join(", ") + ".<br><br>" +
+        "Die rot markierten Felder müssen ausgefüllt werden, bevor eine Bewertung möglich ist.";
+      setProtocolButtons(false);
+      return;
+    }
+
+    if (redFlag) {
+      resultBox.className = "result red";
+      resultBox.innerHTML =
+        "<strong>ROT – Maßnahme aktuell stoppen (K.O.-Kriterium)</strong><br><br>" +
+        "Der Datenschutz ist nicht geklärt. Das widerspricht dem Anspruch auf Selbstbestimmung und " +
+        "einen verantwortungsbewussten Umgang mit digitalen Risiken – gerade weil digitale Teilhabe " +
+        "nur gelingt, wenn Adressat:innen dabei keinen neuen Risiken ausgesetzt werden.<br><br>" +
+        "→ Nächster Schritt: Datenschutzfrage klären (z. B. mit Datenschutzbeauftragter Person) " +
+        "und den Check danach erneut durchführen." +
+        zkHTML +
+        scoreBreakdown(werte, score, maxScore);
+      renderProtocol("ROT – Maßnahme aktuell stoppen (K.O.-Kriterium)", resultBox.innerHTML);
+      return;
+    }
+
+    if (problems.length >= 2) {
+      resultBox.className = "result red";
+      resultBox.innerHTML =
+        "<strong>ROT – aktuell nicht tragfähig</strong><br><br>" +
+        "Es wurden mehrere zentrale Prüfkriterien mit „Nein“ bewertet. Damit ist aktuell nicht " +
+        "nachvollziehbar belegt, dass die Maßnahme zu einem gesellschaftlichen Mehrwert beiträgt oder " +
+        "dem verantwortungsbewussten Umgang mit unseren Ressourcen entspricht.<br><br>" +
+        "<strong>Grundprobleme:</strong><ul><li>" +
+        problems.join("</li><li>") +
+        "</li></ul>" +
+        "→ Maßnahme überarbeiten, reduzieren oder verwerfen – und die Überarbeitung im Protokoll kurz begründen." +
+        zkHTML +
+        scoreBreakdown(werte, score, maxScore);
+      renderProtocol("ROT – aktuell nicht tragfähig", resultBox.innerHTML);
+      return;
+    }
+
+    if (problems.length === 1 || warnings.length > 0) {
+      var output =
+        "<strong>GELB – vor Umsetzung nachschärfen</strong><br><br>" +
+        "Die Maßnahme ist noch nicht belastbar genug begründet, um sie ohne weitere Prüfung umzusetzen. " +
+        "Mindestens ein Punkt ist unklar, teilweise erfüllt oder nicht ausreichend geprüft.<br><br>";
+
+      if (problems.length > 0) {
+        output +=
+          "<strong>Kritisch:</strong><ul><li>" +
+          problems.join("</li><li>") +
+          "</li></ul>";
+      }
+
+      if (warnings.length > 0) {
+        output +=
+          "<strong>Unklar / teilweise:</strong><ul><li>" +
+          warnings.join("</li><li>") +
+          "</li></ul>";
+      }
+
+      output += "→ Offene Punkte vor Umsetzung klären und kurz dokumentieren (siehe Protokoll).";
+      output += zkHTML;
+      output += scoreBreakdown(werte, score, maxScore);
+
+      resultBox.className = "result yellow";
+      resultBox.innerHTML = output;
+      renderProtocol("GELB – vor Umsetzung nachschärfen", resultBox.innerHTML);
+      return;
+    }
+
+    resultBox.className = "result green";
+    resultBox.innerHTML =
+      "<strong>GRÜN – umsetzbar</strong><br><br>" +
+      "Alle zentralen Prüfkriterien wurden mit „Ja“ beantwortet. Die Maßnahme ist nach diesem " +
+      "Schnellcheck mit den Leitbildwerten – gesellschaftlicher Mehrwert, verantwortungsbewusster " +
+      "Ressourceneinsatz, Teilhabe und Selbstbestimmung – grundsätzlich vereinbar.<br><br>" +
+      "→ Umsetzung möglich. Ergebnis zur Nachvollziehbarkeit dokumentieren (Protokoll drucken/kopieren)." +
+      zkHTML +
+      scoreBreakdown(werte, score, maxScore);
+    renderProtocol("GRÜN – umsetzbar", resultBox.innerHTML);
+  }
+
+  function fragenAntworten() {
+    var out = [];
+    var elements = document.querySelectorAll(".q");
+
+    for (var i = 0; i < elements.length; i++) {
+      var el = elements[i];
+      var labelEl = document.querySelector('label[for="' + el.id + '"]');
+      var frage = labelEl ? labelEl.textContent.replace(/\s+/g, " ").trim() : el.id;
+      var antwort = el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : "(keine Angabe)";
+      out.push({ frage: frage, antwort: antwort });
+    }
+
+    return out;
+  }
+
+  function ausgewaehlteZeitraeume() {
+    var boxes = document.querySelectorAll('input[name="resource_time"]:checked');
+    var out = [];
+
+    for (var i = 0; i < boxes.length; i++) {
+      out.push(boxes[i].value);
+    }
+
+    return out.length > 0 ? out.join(", ") : "keine Angabe";
+  }
+
+  function setProtocolButtons(enabled) {
+    document.getElementById("btnDruck").disabled = !enabled;
+    document.getElementById("btnKopie").disabled = !enabled;
+  }
+
+  function renderProtocol(ampelLabel, ergebnisHTML) {
+    var titel = document.getElementById("titel").value.trim() || "(ohne Titel)";
+    var datum = new Date().toLocaleDateString("de-DE", { year: "numeric", month: "long", day: "numeric" });
+    var begruendung = document.getElementById("beteiligung_text").value.trim() || "–";
+
+    var html =
+      "<h1>Nachhaltigkeits-Check – Protokoll</h1>" +
+      "<p><strong>Maßnahme:</strong> " + titel + "<br>" +
+      "<strong>Datum der Bewertung:</strong> " + datum + "</p>" +
+      "<h2>Fragen &amp; Antworten</h2><ol>";
+
+    var fa = fragenAntworten();
+    for (var i = 0; i < fa.length; i++) {
+      html += "<li>" + fa[i].frage + " – <strong>" + fa[i].antwort + "</strong></li>";
+    }
+
+    html += "</ol>";
+    html += "<p><strong>2a. Zeitraum der Ressourceneinsparung:</strong> " + ausgewaehlteZeitraeume() + "</p>";
+    html += "<p><strong>Begründung / Reflexion zur Beteiligung:</strong> " + begruendung + "</p>";
+    html += "<h2>Ergebnis</h2><p>" + ergebnisHTML + "</p>";
+
+    document.getElementById("protokoll").innerHTML = html;
+    setProtocolButtons(true);
+  }
+
+  function protokollAlsText() {
+    var titel = document.getElementById("titel").value.trim() || "(ohne Titel)";
+    var datum = new Date().toLocaleDateString("de-DE", { year: "numeric", month: "long", day: "numeric" });
+    var begruendung = document.getElementById("beteiligung_text").value.trim() || "–";
+    var ergebnisText = document.getElementById("result").textContent.trim();
+
+    var lines = [
+      "Nachhaltigkeits-Check – Protokoll",
+      "Maßnahme: " + titel,
+      "Datum der Bewertung: " + datum,
+      "",
+      "Fragen & Antworten:"
+    ];
+
+    var fa = fragenAntworten();
+    for (var i = 0; i < fa.length; i++) {
+      lines.push((i + 1) + ". " + fa[i].frage + " -> " + fa[i].antwort);
+    }
+
+    lines.push("");
+    lines.push("2a. Zeitraum der Ressourceneinsparung: " + ausgewaehlteZeitraeume());
+    lines.push("Begründung / Reflexion zur Beteiligung: " + begruendung);
+    lines.push("");
+    lines.push("Ergebnis: " + ergebnisText);
+
+    return lines.join("\n");
+  }
+
+  function druckenProtokoll() {
+    window.print();
+  }
+
+  function kopiereErgebnis() {
+    var text = protokollAlsText();
+    var feedback = document.getElementById("copyFeedback");
+
+    navigator.clipboard.writeText(text).then(function () {
+      feedback.textContent = "✓ kopiert!";
+      setTimeout(function () { feedback.textContent = ""; }, 3000);
+    }).catch(function () {
+      feedback.textContent = "Kopieren fehlgeschlagen – bitte manuell markieren.";
+    });
+  }
+
+  function neueMassnahme() {
+    var sicher = confirm("Wirklich eine neue Maßnahme beginnen? Alle aktuellen Eingaben werden gelöscht.");
+    if (!sicher) {
+      return;
+    }
+
+    document.getElementById("titel").value = "";
+    document.getElementById("beteiligung_text").value = "";
+
+    var selects = document.querySelectorAll(".q");
+    for (var i = 0; i < selects.length; i++) {
+      selects[i].value = "";
+      selects[i].classList.remove("missing");
+      zeigeLeitbildHinweis(selects[i]);
+    }
+
+    var boxes = document.querySelectorAll('input[name="resource_time"]');
+    for (var j = 0; j < boxes.length; j++) {
+      boxes[j].checked = false;
+    }
+
+    var resultBox = document.getElementById("result");
+    resultBox.className = "result neutral";
+    resultBox.innerHTML = "Noch keine Bewertung";
+
+    document.getElementById("protokoll").innerHTML = "";
+    document.getElementById("copyFeedback").textContent = "";
+    setProtocolButtons(false);
+
+    localStorage.removeItem(DRAFT_KEY);
+  }
+
+  function saveDraft() {
+    var boxes = document.querySelectorAll('input[name="resource_time"]:checked');
+    var zeitraeume = [];
+    for (var i = 0; i < boxes.length; i++) {
+      zeitraeume.push(boxes[i].value);
+    }
+
+    var data = {
+      titel: document.getElementById("titel").value,
+      beteiligung_text: document.getElementById("beteiligung_text").value,
+      zeitraeume: zeitraeume,
+      q: {}
+    };
+
+    var selects = document.querySelectorAll(".q");
+    for (var j = 0; j < selects.length; j++) {
+      data.q[selects[j].id] = selects[j].value;
+    }
+
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+  }
+
+  function loadDraft() {
+    var raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) {
+      return;
+    }
+
+    var data;
+    try {
+      data = JSON.parse(raw);
+    } catch (e) {
+      return;
+    }
+
+    document.getElementById("titel").value = data.titel || "";
+    document.getElementById("beteiligung_text").value = data.beteiligung_text || "";
+
+    var zeitraeume = data.zeitraeume || [];
+    var boxes = document.querySelectorAll('input[name="resource_time"]');
+    for (var i = 0; i < boxes.length; i++) {
+      boxes[i].checked = zeitraeume.indexOf(boxes[i].value) !== -1;
+    }
+
+    var q = data.q || {};
+    var selects = document.querySelectorAll(".q");
+    for (var j = 0; j < selects.length; j++) {
+      if (q[selects[j].id] !== undefined) {
+        selects[j].value = q[selects[j].id];
+      }
+    }
+  }
+
+  function initAutosave() {
+    var felder = document.querySelectorAll(".q, #titel, #beteiligung_text, input[name=\"resource_time\"]");
+    for (var i = 0; i < felder.length; i++) {
+      felder[i].addEventListener("change", saveDraft);
+      felder[i].addEventListener("input", saveDraft);
+    }
+  }
+
+  loadDraft();
+  initAutosave();
+  initLeitbildHinweise();
+</script>
+
+</body>
+</html>
